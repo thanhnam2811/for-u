@@ -44,6 +44,7 @@ export default defineConfig({
         lines97: resolve(__dirname, 'lines97/index.html'),
         lines98: resolve(__dirname, 'lines98/index.html'),
         aura: resolve(__dirname, 'aura/index.html'),
+        minesweeper: resolve(__dirname, 'minesweeper/index.html'),
       },
     },
   },

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createGame,reveal,flag,chord} from '../../src/minesweeper/core/game.js';
+import {neighbors} from '../../src/minesweeper/core/board.js';
+import {validGame} from '../../src/minesweeper/storage.js';
+test('first click safe, exact mines and counts',()=>{for(const i of [0,40,80]){const g=createGame(9,9,10);reveal(g,i,()=>0.5);assert.equal(g.cells.filter(c=>c.mine).length,10);assert.equal(g.cells[i].n,0);assert.ok(g.cells[i].open);g.cells.forEach((c,j)=>assert.equal(c.n,neighbors(j,9,9).filter(k=>g.cells[k].mine).length));}});
+test('flags block reveal; toggle and loss',()=>{const g=createGame(9,9,10);flag(g,0);reveal(g,0);assert.equal(g.status,'ready');flag(g,0);reveal(g,0,()=>0.5);reveal(g,g.cells.findIndex(c=>c.mine));assert.equal(g.status,'lost');});
+test('win without flags and terminal state',()=>{const g=createGame(9,9,10);reveal(g,40,()=>0.5);g.cells.forEach((c,i)=>{if(!c.mine)reveal(g,i);});assert.equal(g.status,'won');flag(g,0);assert.equal(g.cells[0].flag,false);});
+test('chord with wrong flag loses',()=>{const g=createGame(5,5,1);g.status='playing';g.cells[0].mine=true;g.cells[6].open=true;g.cells[6].n=1;flag(g,1);chord(g,6);assert.equal(g.status,'lost');});
+test('save roundtrip and invalid data',()=>{const g=createGame(9,9,10);assert.ok(validGame(g));reveal(g,40,()=>0.5);assert.ok(validGame(JSON.parse(JSON.stringify(g))));assert.equal(validGame({...g,cells:[]}),false);assert.throws(()=>createGame(5,5,24));});
