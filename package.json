@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node tests/golden-test.mjs"
+    "test": "node tests/golden-test.mjs && node --test tests/minesweeper/*.test.mjs"
   },
   "keywords": [],
   "author": "",
